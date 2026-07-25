@@ -167,7 +167,7 @@ def draw_list(draw_info, color_positions=None, clear_bg=False):
 
 	for i, val in enumerate(lst):
 		x = draw_info.start_x + i * draw_info.block_width
-		y = draw_info.height - (val - draw_info.min_val) * draw_info.block_height
+		y = min(draw_info.height - (val - draw_info.min_val) * draw_info.block_height, draw_info.height - 10)
 
 		color = draw_info.GRADIENTS[i % 3]
 
@@ -578,11 +578,11 @@ def main():
 	clock = pygame.time.Clock()
 
 	n = 50
-	min_val = 0
+	min_val = 1
 	max_val = 100
 
 	lst = generate_starting_list(n, min_val, max_val)
-	draw_info = DrawInformation(1400, 900, lst)
+	draw_info = DrawInformation(1400, 700, lst)
 	sorting = False
 	ascending = True
 
