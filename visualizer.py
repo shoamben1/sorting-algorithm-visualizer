@@ -535,7 +535,11 @@ def shaker_sort(draw_info, ascending=True):
 			num1 = lst[i]
 			num2 = lst[i + 1]
 
+			draw_info.comparisons += 1
+
 			if (num1 > num2 and ascending) or (num1 < num2 and not ascending):
+
+				draw_info.swaps += 1
 
 				lst[i], lst[i + 1] = lst[i + 1], lst[i]
 
@@ -544,6 +548,7 @@ def shaker_sort(draw_info, ascending=True):
 					{i: draw_info.GREEN, i + 1: draw_info.RED},
 					True
 				)
+
 
 				yield True
 
